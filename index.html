@@ -29,7 +29,11 @@ html[data-tema=ametista]{--bg:#0d0a15;--surface:#161223;--surface-2:#221c34;--su
 html[data-tema=claro]{--bg:#f3f6f5;--surface:#fff;--surface-2:#edf2f0;--surface-3:#dce5e1;--line:#dae3df;--text:#12211d;--muted:#5a6c66;--accent:#0b7f5d;--accent-ink:#fff;--accent-soft:#0b7f5d;--out:#d0f4dc;--out-text:#12211d;--in:#fff;--wall:#e4ede8;--doodle:rgba(20,80,60,.085);--read:#0f7cc4;--heart:#d92c53;--heart-soft:#c42449;--danger:#c42449;--sombra:0 8px 26px rgba(20,50,40,.18);color-scheme:light}
 html[data-tema=rose]{--bg:#fbf5f7;--surface:#fff;--surface-2:#f7ebef;--surface-3:#eed9e0;--line:#efdde3;--text:#2a141b;--muted:#7d5f69;--accent:#b42c55;--accent-ink:#fff;--accent-soft:#b42c55;--out:#ffd9e3;--out-text:#2a141b;--in:#fff;--wall:#f8e9ee;--doodle:rgba(160,40,80,.08);--read:#0f7cc4;--heart:#d92c53;--heart-soft:#c42449;--danger:#c42449;--sombra:0 8px 26px rgba(80,20,40,.16);color-scheme:light}
 /* Aba secreta: muda de clima em qualquer tema */
-html body.sec-theme{--bg:#0e080c;--surface:#180f15;--surface-2:#251820;--surface-3:#36242f;--line:#30202a;--text:#f8edf3;--muted:#b096a4;--accent:#e279ab;--accent-ink:#2c0718;--accent-soft:#f3a3c6;--out:#6c214b;--out-text:#fff2f8;--in:#251820;--wall:#10090e;--doodle:rgba(255,160,205,.06);--read:#67cdff;--heart-soft:#ff8ba2;--danger:#ff7d90;--sombra:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}
+html:not([data-sec=igual]) body.sec-theme{--bg:#0e080c;--surface:#180f15;--surface-2:#251820;--surface-3:#36242f;--line:#30202a;--text:#f8edf3;--muted:#b096a4;--accent:#e279ab;--accent-ink:#2c0718;--accent-soft:#f3a3c6;--out:#6c214b;--out-text:#fff2f8;--in:#251820;--wall:#10090e;--doodle:rgba(255,160,205,.06);--read:#67cdff;--heart-soft:#ff8ba2;--danger:#ff7d90;--sombra:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}
+html[data-sec=roxo] body.sec-theme{--bg:#0c0913;--surface:#151021;--surface-2:#211a33;--in:#211a33;--surface-3:#312848;--line:#2a223f;--muted:#a89cbf;--accent:#a987f5;--accent-ink:#170a38;--accent-soft:#c9b3ff;--out:#48308a;--wall:#0d0a16;--doodle:rgba(195,175,255,.065)}
+html[data-sec=azul] body.sec-theme{--bg:#080d17;--surface:#0f1726;--surface-2:#192437;--in:#192437;--surface-3:#26344d;--line:#202d44;--muted:#93a4bd;--accent:#5aa4f5;--accent-ink:#04182e;--accent-soft:#92c6ff;--out:#1b4477;--wall:#090f1a;--doodle:rgba(150,195,255,.06)}
+html[data-sec=vermelho] body.sec-theme{--bg:#100708;--surface:#1b0e10;--surface-2:#29171a;--in:#29171a;--surface-3:#3c2327;--line:#341f23;--muted:#b7989c;--accent:#ef5a60;--accent-ink:#2b0406;--accent-soft:#ff989b;--out:#7a1a22;--wall:#110809;--doodle:rgba(255,150,150,.06)}
+html[data-sec=preto] body.sec-theme{--bg:#000;--surface:#0c0c0d;--surface-2:#1a1a1c;--in:#1a1a1c;--surface-3:#2b2b2f;--line:#222225;--muted:#9b9ba2;--accent:#d9d9de;--accent-ink:#111113;--accent-soft:#e9e9ee;--out:#39393f;--wall:#000;--doodle:rgba(255,255,255,.05)}
 html[data-letra=p]{--fs:14px}html[data-letra=g]{--fs:18px}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -274,20 +278,27 @@ textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
 .chip{border:none;border-radius:16px;background:var(--surface-2);padding:8px 13px;font-size:12.5px;font-weight:600}
 .chip i{margin-right:5px;color:var(--accent-soft)}
 .chip:active{background:var(--surface-3)}
-.fogo{padding:2px 16px 12px;background:var(--surface);flex-shrink:0;z-index:7}
-body.kb .fogo .fg-info{display:none}
-.fg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);min-width:0}
-.fg-top b{font-size:15px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fg-top span{font-variant-numeric:tabular-nums;font-weight:600;color:var(--quente,#ffb27d);white-space:nowrap}
-.fg-bar{position:relative;height:44px;margin-top:2px;touch-action:none;cursor:pointer;border-radius:22px}
-.fg-trilho{position:absolute;left:0;right:0;top:17px;height:10px;border-radius:6px;background:var(--surface-3);overflow:hidden}
-.fg-trilho i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#f6c15a,#f08a45 45%,#ef3e4a 80%,#c81e6e);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
-.fg-eu,.fg-par{position:absolute;top:22px;left:var(--p,0%);transform:translate(-50%,-50%)}
-.fg-eu{font-size:calc(25px + var(--n,1)*1.5px);line-height:1;filter:drop-shadow(0 0 calc(var(--n,1)*1.4px) rgba(255,110,50,.9));transition:font-size .15s;margin-top:-5px;pointer-events:none}
-.fg-par{width:20px;height:20px;border-radius:50%;background:var(--text);color:var(--bg);font-size:10px;display:none;place-items:center;transition:left .4s;pointer-events:none;border:2px solid var(--surface)}
+.fg-chip{display:flex;align-items:center;gap:7px;min-width:0;border:none;background:none;padding:8px 0;font-size:13px;color:var(--muted)}
+.fg-chip em{font-style:normal;font-size:16px;line-height:1}
+.fg-chip b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.fg-chip span{flex:0 1 auto!important}
+.fg-chip i{font-size:10px;transition:transform .2s}
+.fg-chip[aria-expanded=true] i{transform:rotate(180deg)}
+.sec-vao{flex:1}
+.sec-ic{width:36px;height:36px;font-size:14px;color:var(--muted)}
+.sec-ic.ligado{color:var(--accent-soft);background:var(--surface-2)}
+.fogo{display:none;padding:0 16px 8px;background:var(--surface);flex-shrink:0;z-index:7}
+.fogo.show{display:block;animation:fade .15s}
+.fg-bar{position:relative;height:36px;touch-action:none;cursor:pointer;border-radius:18px}
+.fg-trilho{position:absolute;left:0;right:0;top:16px;height:4px;border-radius:4px;background:var(--surface-3)}
+.fg-trilho i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--muted) 45%,#f08a45 65%,#ef3e4a 90%);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.fg-eu,.fg-par{position:absolute;top:18px;left:var(--p,0%);transform:translate(-50%,-50%);pointer-events:none}
+.fg-eu{width:28px;height:28px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:15px;line-height:1}
+.fg-par{width:15px;height:15px;border-radius:50%;background:var(--text);color:var(--bg);font-size:8px;display:none;place-items:center;transition:left .4s}
 .fg-info{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.35}
-.fg-info .chip{flex-shrink:0}
-#view-secreto .messages-wrap::after{content:"";position:absolute;inset:auto 0 0 0;height:65%;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(235,70,40,.5),rgba(200,30,100,.16) 55%,transparent);opacity:var(--calor,0);transition:opacity .6s}
+.fg-info button{flex-shrink:0;border:none;background:none;padding:8px 0;font-size:12.5px;font-weight:600;color:var(--accent-soft)}
+#view-secreto .messages-wrap::after{content:"";position:absolute;inset:auto 0 0 0;height:65%;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(235,70,40,.34),rgba(200,30,100,.1) 55%,transparent);opacity:var(--calor,0);transition:opacity .6s}
+body.sec-theme :is(.app-header,.sec-head,.fogo,.messages-wrap,.composer,.caixa,.nav,.bubble,.send,.day){transition:background-color .5s,color .5s,transform .15s}
 #view-secreto.em-chamas .messages-wrap::after{animation:chama 1.8s ease-in-out infinite alternate}
 @keyframes chama{to{opacity:calc(var(--calor,0)*.6)}}
 
@@ -566,13 +577,18 @@ const TEMAS = [
   ['oceano', 'Oceano', '#0a111d', '#1a2638', '#17477f'], ['ametista', 'Ametista', '#0e0a18', '#221c34', '#4b3590'],
   ['claro', 'Claro', '#e4ede8', '#ffffff', '#b5e8c6'], ['rose', 'Rosé', '#f8e9ee', '#ffffff', '#ffc6d5']
 ];
+const TEMAS_SEC = [
+  ['rosa', 'Rosa', '#10090e', '#251820', '#6c214b'], ['vermelho', 'Vermelho', '#110809', '#29171a', '#7a1a22'], ['roxo', 'Roxo', '#0d0a16', '#211a33', '#48308a'],
+  ['azul', 'Azul', '#090f1a', '#192437', '#1b4477'], ['preto', 'Preto', '#000', '#1a1a1c', '#39393f'], ['igual', 'Igual ao app']
+];
 const raiz = document.documentElement;
 function corDaBarra() { document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue(locked ? '--bg' : '--surface').trim(); }
 function aplicarVisual() {
   raiz.dataset.tema = guarda.ler('ne_tema', 'esmeralda');
+  raiz.dataset.sec = guarda.ler('ne_tema_sec', 'rosa');
   raiz.dataset.letra = guarda.ler('ne_letra', 'm');
   raiz.dataset.papel = guarda.ler('ne_papel', 'sim');
-  corDaBarra();
+  corDaBarra(); if (appReady) aplicarTom();
 }
 (function desenharPapel() {
   const f = [
@@ -599,14 +615,15 @@ function segmento(opcoes, atual, aoMudar) {
   return s;
 }
 $('btn-tema').addEventListener('click', () => {
-  const g = el('div', 'temas');
-  TEMAS.forEach(([id, nome, fundo, dela, minha]) => {
-    const b = el('button', 'tema' + (raiz.dataset.tema === id ? ' on' : '')); b.type = 'button';
+  const g = el('div', 'temas'), sec = aba === 'secreto', campo = sec ? 'sec' : 'tema';
+  (sec ? TEMAS_SEC : TEMAS).forEach(([id, nome, ...cores]) => {
+    const [fundo, dela, minha] = cores.length ? cores : TEMAS.find(t => t[0] === raiz.dataset.tema).slice(2);
+    const b = el('button', 'tema' + (raiz.dataset[campo] === id ? ' on' : '')); b.type = 'button';
     b.innerHTML = `<div style="background:${fundo}"><i style="background:${dela}"></i><i style="background:${minha}"></i></div>${nome}`;
-    b.addEventListener('click', () => { guarda.por('ne_tema', id); aplicarVisual(); g.querySelectorAll('.tema').forEach(x => x.classList.toggle('on', x === b)); });
+    b.addEventListener('click', () => { guarda.por(sec ? 'ne_tema_sec' : 'ne_tema', id); aplicarVisual(); g.querySelectorAll('.tema').forEach(x => x.classList.toggle('on', x === b)); });
     g.appendChild(b);
   });
-  abrirFolha('Aparência', g,
+  abrirFolha(sec ? 'Cores do secreto' : 'Aparência', g,
     el('h4', null, 'Tamanho das mensagens'), segmento([['p', 'Pequeno'], ['m', 'Médio'], ['g', 'Grande']], raiz.dataset.letra, v => { guarda.por('ne_letra', v); aplicarVisual(); }),
     el('h4', null, 'Desenhos no fundo da conversa'), segmento([['sim', 'Mostrar'], ['nao', 'Esconder']], raiz.dataset.papel, v => { guarda.por('ne_papel', v); aplicarVisual(); }));
 });
@@ -663,12 +680,11 @@ function fitViewport() {
 ABAS_CHAT.forEach(t => {
   const sec = t === 'secreto';
   $('view-' + t).innerHTML = `
-  ${sec ? `<div class="sec-head"><span><i class="fa-solid fa-user-secret"></i>&nbsp; Só de vocês</span>
-      <button class="chip" id="btn-temp"><i class="fa-solid fa-stopwatch"></i><b id="temp-txt"></b></button>
-      <button class="chip" id="btn-burn"><i class="fa-solid fa-trash"></i>Apagar tudo</button></div>
-    <div class="fogo"><div class="fg-top"><b id="fg-nome"></b><span id="fg-num"></span></div>
-      <div class="fg-bar" id="fg-bar" role="slider" tabindex="0" aria-label="Nível de filtro" aria-valuemin="1" aria-valuemax="10"><div class="fg-trilho"><i></i></div><div class="fg-par" id="fg-par"><i class="fa-solid fa-heart"></i></div><div class="fg-eu">🔥</div></div>
-      <div class="fg-info"><span id="fg-info"></span><button class="chip" id="fg-carta">Sortear carta</button></div></div>`
+  ${sec ? `<div class="sec-head"><button class="fg-chip" id="fg-chip" aria-expanded="false" aria-controls="fogo"><em id="fg-emo"></em><b id="fg-num"></b><span id="fg-nome"></span><i class="fa-solid fa-chevron-down"></i></button><div class="sec-vao"></div>
+      <button class="icon-btn sec-ic" id="btn-temp"><i class="fa-solid fa-stopwatch"></i></button>
+      <button class="icon-btn sec-ic" id="btn-burn" aria-label="Apagar toda a conversa secreta"><i class="fa-solid fa-trash"></i></button></div>
+    <div class="fogo" id="fogo"><div class="fg-bar" id="fg-bar" role="slider" tabindex="0" aria-label="Nível de filtro" aria-valuemin="1" aria-valuemax="10"><div class="fg-trilho"><i></i></div><div class="fg-par" id="fg-par"><i class="fa-solid fa-heart"></i></div><div class="fg-eu"></div></div>
+      <div class="fg-info"><span id="fg-info"></span><button id="fg-carta">Sortear carta</button></div></div>`
     : `<div class="pin-bar" id="pin-bar" role="button" tabindex="0"><i class="fa-solid fa-thumbtack"></i><div id="pin-txt"></div><button id="pin-x" aria-label="Desafixar"><i class="fa-solid fa-xmark"></i></button></div>`}
   <div class="messages-wrap"><div class="flut" id="flut-${t}"></div><div class="messages" id="messages-${t}"></div>
     <button class="scroll-btn" id="scroll-${t}" aria-label="Ir para o fim"><i class="fa-solid fa-chevron-down"></i><b></b></button></div>
@@ -779,7 +795,7 @@ function bloquear() {
   stopTyping(); cancelarGravacao(); soltarCoracao(); fecharTudo(); pararAudio();
   locked = true;
   if (document.activeElement) document.activeElement.blur();
-  document.body.classList.remove('sec-theme');
+  document.body.classList.remove('sec-theme'); aplicarTom();
   $('login').classList.remove('hide'); $('app').style.display = 'none';
   setPresenca(false); corDaBarra();
 }
@@ -835,7 +851,7 @@ function inicializar(a, b) {
     ABAS_CHAT.forEach(renderTab);
     const f = nivelDe(par);
     if (fogoAntes !== undefined && f !== fogoAntes && aba === 'secreto' && !locked && f) {
-      toast(f > fogoAntes ? `${NOME_PARCEIRO} subiu o fogo para ${f}/10 🔥` : `${NOME_PARCEIRO} baixou para ${f}/10. Vai com carinho`);
+      toast(`${NOME_PARCEIRO} mudou para ${f}/10 ${emojiNivel(f)}`);
       vibrar(f > fogoAntes ? [20, 40, 40] : 15);
     }
     fogoAntes = f;
@@ -1045,35 +1061,64 @@ $('pq-enviar').addEventListener('click', () => {
 });
 
 /* ---------- foguinho: nível de filtro ---------- */
-const FOGO = ['', 'Só carinho', 'Fofinho', 'Brincando', 'Provocando', 'Esquentando', 'Quente', 'Bem quente', 'Pegando fogo', 'Quase sem filtro', 'Sem filtro nenhum'];
+const FOGO = ['', 'Conversa normal', 'Papo leve', 'Papo bom', 'Com carinho', 'Grudadinhos', 'Provocando', 'Esquentando', 'Quente', 'Quase sem filtro', 'Sem filtro nenhum'];
+const emojiNivel = n => n >= 6 ? '🔥' : '💬';   // de 1 a 5 é conversa normal
 const nivelDe = u => u.fogo && Date.now() - (u.fogo.em || 0) < FOGO_VALIDADE_MS ? u.fogo.n : 0;
-let fogoArrasto = 0, climaAntes = 0;
+let fogoArrasto = 0, climaAntes = 0, fogoT = null;
 const climaAtual = () => { const a = nivelDe(meu), b = nivelDe(par); return a && b ? Math.min(a, b) : 0; };
+function abrirFogo(on) {
+  clearTimeout(fogoT);
+  const colado = pertoDoFim('secreto');
+  $('fogo').classList.toggle('show', on); $('fg-chip').setAttribute('aria-expanded', on);
+  if (colado) scrollBottom('secreto');
+}
+$('fg-chip').addEventListener('click', () => abrirFogo(!$('fogo').classList.contains('show')));
+$('messages-secreto').addEventListener('pointerdown', () => { if ($('fogo').classList.contains('show')) abrirFogo(false); });
 function atualizarFogo() {
-  const bar = $('fg-bar'), a = fogoArrasto || nivelDe(meu), b = nivelDe(par), pos = n => (n ? (n - 1) / 9 * 86 + 7 : 7) + '%';
-  bar.querySelector('.fg-eu').style.setProperty('--p', pos(a)); bar.querySelector('.fg-eu').style.setProperty('--n', a || 1);
+  const bar = $('fg-bar'), a = fogoArrasto || nivelDe(meu), b = nivelDe(par), pos = n => (n ? (n - 1) / 9 * 92 + 4 : 4) + '%';
+  const clima = a && b ? Math.min(a, b) : 0, nota = fogoArrasto || clima || a;
+  const eu_ = bar.querySelector('.fg-eu'); eu_.style.setProperty('--p', pos(a)); eu_.textContent = emojiNivel(a);
   bar.querySelector('.fg-trilho i').style.setProperty('--p', a ? pos(a) : '0%');
   const pp = $('fg-par'); pp.style.display = b ? 'grid' : 'none'; pp.style.setProperty('--p', pos(b));
   bar.setAttribute('aria-valuenow', a || 1); bar.setAttribute('aria-valuetext', a ? `${a} de 10, ${FOGO[a]}` : 'Ainda não escolhido');
-  $('fg-nome').textContent = a ? FOGO[a] : 'Puxe o foguinho para o lado'; $('fg-num').textContent = a ? `${a}/10` : '';
-  const clima = a && b ? Math.min(a, b) : 0;
+  $('fg-emo').textContent = nota ? emojiNivel(nota) : '🔥'; $('fg-num').textContent = nota ? `${nota}/10` : ''; $('fg-nome').textContent = nota ? FOGO[nota] : 'Escolher o clima';
   $('fg-info').textContent = !a && b ? `${NOME_PARCEIRO} está em ${b}/10. E você?`
-    : !a ? 'Cada um escolhe o seu. Vale sempre o menor dos dois.'
-    : !b ? `Esperando ${NOME_PARCEIRO} escolher.`
-    : a === b ? `Os dois em ${clima}/10: ${FOGO[clima].toLowerCase()}` : `Clima de vocês: ${clima}/10, o menor dos dois`;
-  const v = $('view-secreto'); v.style.setProperty('--calor', clima > 2 ? (clima - 2) / 8 : 0); v.classList.toggle('em-chamas', clima >= 8);
+    : !a ? 'Arraste para o lado. Vale o menor dos dois.'
+    : !b ? `Você em ${a}/10. Falta ${NOME_PARCEIRO} escolher.`
+    : `Você ${a}, ${NOME_PARCEIRO} ${b}. Vale o menor.`;
+  const v = $('view-secreto'); v.style.setProperty('--calor', clima > 5 ? (clima - 5) / 5 : 0); v.classList.toggle('em-chamas', clima >= 9); aplicarTom();
   if (!fogoArrasto) {
-    if (clima >= 8 && climaAntes > 0 && climaAntes < 8 && aba === 'secreto' && !locked) { chuva(['🔥', '😈', '💋', '🔥'], 18, true); vibrar([40, 50, 80, 50, 140]); }
+    if (clima >= 8 && climaAntes > 0 && climaAntes < 8 && aba === 'secreto' && !locked) { chuva(['🔥', '😈', '💋'], 7, true); vibrar([40, 50, 80]); }
     climaAntes = clima || 1;
   }
 }
+/* o tom do secreto puxa para brasa conforme o clima sobe (6 a 10) */
+const BRASA = { bg: '#140302', surface: '#260705', 'surface-2': '#3d0f0a', in: '#3d0f0a', 'surface-3': '#5a1810', line: '#4b130b', text: '#fff1ec', muted: '#d8a99e', accent: '#ff5f3a', 'accent-ink': '#2a0500', 'accent-soft': '#ff9f80', out: '#a91f12', 'out-text': '#fff5f1', wall: '#1c0403' };
+const BRASA_CLARA = { accent: '#b8250e', 'accent-soft': '#b8250e', out: '#ffb9a5', wall: '#ffdccf', line: '#f3c9bb' };
+let tomAtual = '';
+function aplicarTom() {
+  if (!appReady) return;
+  const b = document.body, n = b.classList.contains('sec-theme') ? climaTom() : 0, t = n > 5 ? (n - 5) / 5 : 0;
+  const chave = [t, t && raiz.dataset.sec, t && raiz.dataset.tema].join();
+  if (chave === tomAtual) return; tomAtual = chave;
+  [...Object.keys(BRASA), 'doodle'].forEach(k => b.style.removeProperty('--' + k));
+  if (t) {
+    const clara = raiz.dataset.sec === 'igual' && ['claro', 'rose'].includes(raiz.dataset.tema), alvo = clara ? BRASA_CLARA : BRASA, cs = getComputedStyle(b);
+    const rgb = h => { h = h.trim().slice(1); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const novo = Object.entries(alvo).map(([k, v]) => { const x = rgb(cs.getPropertyValue('--' + k)), y = rgb(v); return [k, `rgb(${x.map((c, i) => Math.round(c + (y[i] - c) * t)).join(',')})`]; });
+    novo.forEach(([k, v]) => b.style.setProperty('--' + k, v));
+    if (!clara) b.style.setProperty('--doodle', `rgba(255,150,110,${.06 + t * .04})`);
+  }
+  corDaBarra();
+}
+const climaTom = () => { const a = fogoArrasto || nivelDe(meu), b = nivelDe(par); return a && b ? Math.min(a, b) : 0; };
 (function ligarFogo() {
   const bar = $('fg-bar');
-  const ler = e => { const r = bar.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; return Math.max(1, Math.min(10, Math.round((x - .07) / .86 * 9) + 1)); };
+  const ler = e => { const r = bar.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; return Math.max(1, Math.min(10, Math.round((x - .04) / .92 * 9) + 1)); };
   const mover = e => { const n = ler(e); if (n !== fogoArrasto) { fogoArrasto = n; vibrar(6 + n * 2); atualizarFogo(); } };
   const salvar = n => { atualizarMeu({ fogo: { n, em: Date.now() } }); };
-  const solta = () => { if (!fogoArrasto) return; const n = fogoArrasto; fogoArrasto = 0; salvar(n); atualizarFogo(); };
-  bar.addEventListener('pointerdown', e => { try { bar.setPointerCapture(e.pointerId); } catch (_) {} mover(e); });
+  const solta = () => { if (!fogoArrasto) return; const n = fogoArrasto; fogoArrasto = 0; salvar(n); atualizarFogo(); clearTimeout(fogoT); fogoT = setTimeout(() => abrirFogo(false), 2200); };
+  bar.addEventListener('pointerdown', e => { clearTimeout(fogoT); try { bar.setPointerCapture(e.pointerId); } catch (_) {} mover(e); });
   bar.addEventListener('pointermove', e => { if (fogoArrasto) mover(e); });
   bar.addEventListener('pointerup', solta); bar.addEventListener('pointercancel', solta);
   bar.addEventListener('keydown', e => {
@@ -1082,12 +1127,13 @@ function atualizarFogo() {
   });
 })();
 const CARTAS = [
-  ['Conte o que você queria estar fazendo comigo agora, versão fofa.', 'Qual beijo nosso você repetiria hoje?', 'Descreva meu sorriso em uma frase.', 'Onde você gosta que eu faça carinho?', 'Mande um áudio dizendo meu nome do seu jeito.'],
+  ['Qual foi a melhor parte do seu dia?', 'Que série ou filme a gente começa hoje?', 'Conte uma coisa boba que te fez rir esta semana.', 'O que a gente podia comer no fim de semana?', 'Qual beijo nosso você repetiria hoje?', 'Descreva meu sorriso em uma frase.', 'Onde você gosta que eu faça carinho?'],
   ['Qual roupa minha mexe com você?', 'Conte em que momento eu te deixei sem graça, e gostou.', 'Escolha: beijo no pescoço ou sussurro no ouvido?', 'O que você faria se eu aparecesse na sua porta agora?', 'Descreva nosso próximo encontro até a hora de apagar a luz.', 'Mande um áudio bem baixinho, só para mim.'],
   ['Conte uma vontade que você nunca me falou.', 'O que você quer que eu faça primeiro quando a gente se ver?', 'Quem manda hoje: eu ou você?', 'Conte a lembrança nossa que mais te esquenta.', 'Você tem três desejos hoje à noite. Quais são?', 'Diga uma coisa que você quer tentar comigo.']
 ];
 $('fg-carta').addEventListener('click', () => {
-  const clima = climaAtual(), n = clima || 1, baralho = CARTAS[n >= 8 ? 2 : n >= 4 ? 1 : 0];
+  clearTimeout(fogoT);
+  const clima = climaAtual(), n = clima || 1, baralho = CARTAS[n >= 8 ? 2 : n >= 6 ? 1 : 0];
   const p = el('p', 'carta'); let atual = '';
   const sortear = () => { let x; do x = baralho[Math.floor(Math.random() * baralho.length)]; while (x === atual); p.textContent = atual = x; };
   sortear();
@@ -1099,7 +1145,7 @@ $('fg-carta').addEventListener('click', () => {
 /* ---------- mensagens temporárias (secreto) ---------- */
 const TEMPOS = [[0, 'Não somem'], [3600, '1 hora'], [86400, '24 horas'], [604800, '7 dias']];
 function tempSegundos() { const a = meu.temp || {}, b = par.temp || {}; return ((a.em || 0) >= (b.em || 0) ? a.s : b.s) || 0; }
-function atualizarTemp() { const s = tempSegundos(); $('temp-txt').textContent = s ? (TEMPOS.find(t => t[0] === s) || [0, ''])[1] : 'Temporárias'; }
+function atualizarTemp() { const s = tempSegundos(); const b = $('btn-temp'); b.classList.toggle('ligado', !!s); b.setAttribute('aria-label', 'Mensagens temporárias: ' + (TEMPOS.find(t => t[0] === s) || TEMPOS[0])[1]); }
 $('btn-temp').addEventListener('click', () => {
   const p = el('p', null, 'As próximas mensagens desta aba somem para os dois depois do tempo escolhido. Elas são apagadas quando um de vocês abre o app.');
   abrirFolha('Mensagens temporárias', p, segmento(TEMPOS, tempSegundos(), s => { atualizarMeu({ temp: { s, em: Date.now() } }); setTimeout(fecharFolha, 180); }));
@@ -1116,8 +1162,8 @@ document.querySelector('.nav').addEventListener('click', e => { const it = e.tar
 function mudarAba(a) {
   if (editando) { $('input-' + editando.tab).value = ''; ajustarCampo($('input-' + editando.tab)); }
   if (ABAS_CHAT.includes(aba) && aba !== a) { divisor[aba] = null; }
-  aba = a; cancelarResposta(); cancelarGravacao(); soltarCoracao(); fecharTudo(); stopTyping();
-  document.body.classList.toggle('sec-theme', a === 'secreto'); corDaBarra();
+  aba = a; abrirFogo(false); cancelarResposta(); cancelarGravacao(); soltarCoracao(); fecharTudo(); stopTyping();
+  document.body.classList.toggle('sec-theme', a === 'secreto'); corDaBarra(); aplicarTom();
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + a));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === a));
   $('btn-search').style.display = ABAS_CHAT.includes(a) ? 'grid' : 'none';
@@ -1615,7 +1661,7 @@ const ultimaChave = { chat: '', secreto: '' };
 function renderTab(tab) {
   const area = $('messages-' + tab), msgs = cache[tab], colado = pertoDoFim(tab), primeira = !area.dataset.ok; area.dataset.ok = '1';
   const itens = [];
-  if (!msgs.length) itens.push({ k: 'vazio', sig: '', criar: () => { const e = el('div', 'empty'); e.append(icone(tab === 'secreto' ? 'fa-user-secret' : 'fa-heart'), tab === 'secreto' ? 'Aqui é só de vocês. Puxem o foguinho e comecem.' : 'Nenhuma mensagem ainda. Diga oi 💗'); return e; } });
+  if (!msgs.length) itens.push({ k: 'vazio', sig: '', criar: () => { const e = el('div', 'empty'); e.append(icone(tab === 'secreto' ? 'fa-user-secret' : 'fa-heart'), tab === 'secreto' ? 'Aqui é só de vocês.' : 'Nenhuma mensagem ainda. Diga oi 💗'); return e; } });
   let diaAnt = '', quem = null, quando = 0; const dv = divisor[tab];
   msgs.forEach(m => {
     const ts = m.timestamp || Date.now(), dia = diaLabel(ts);
@@ -1770,7 +1816,7 @@ ABAS_CHAT.forEach(t => {
   btn.addEventListener('pointerup', soltar); btn.addEventListener('pointercancel', soltar);
   comp.querySelector('.rec-lixo').addEventListener('click', () => { cancelarGravacao(); toast('Áudio descartado'); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviar(t); } });
-  inp.addEventListener('focus', fecharTodasBandejas);
+  inp.addEventListener('focus', () => { fecharTodasBandejas(); if (t === 'secreto') abrirFogo(false); });
   inp.addEventListener('input', () => { const c = pertoDoFim(t); ajustarCampo(inp); atualizarBotaoAcao(t); onTyping(); if (c) scrollBottom(t); });
   inp.addEventListener('paste', e => {
     const it = [...((e.clipboardData && e.clipboardData.items) || [])].find(i => i.type.startsWith('image/')), f = it && it.getAsFile();
